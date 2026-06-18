@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tecno·Consciente — Crea. No consumas.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:        #0a0a0a;
+    --surface:   #111111;
+    --border:    #1e1e1e;
+    --text:      #e8e8e8;
+    --muted:     #6b6b6b;
+    --subtle:    #3a3a3a;
+    --accent:    #4fffb0;
+    --accent-dim:#1a5c40;
+    --font-display: 'Syne', sans-serif;
+    --font-body:    'Inter', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 17px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.4rem 3rem;
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.05rem;
+    letter-spacing: 0.05em;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--accent); }
+
+  .nav-links {
+    display: flex; gap: 2.5rem; list-style: none;
+  }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ── SECTIONS BASE ── */
+  section {
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    padding: 7rem 3rem 5rem;
+  }
+
+  .container { max-width: 860px; width: 100%; margin: 0 auto; }
+
+  /* ── HERO ── */
+  #hero {
+    text-align: center;
+    flex-direction: column;
+    gap: 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.78rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+
+  .hero-title {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    margin-bottom: 1.6rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.4s forwards;
+  }
+
+  .hero-title .typewriter-wrap {
+    display: block;
+    color: var(--accent);
+    min-height: 1.15em;
+  }
+
+  #cursor {
+    display: inline-block;
+    width: 3px; height: 0.9em;
+    background: var(--accent);
+    vertical-align: middle;
+    margin-left: 2px;
+    animation: blink 0.9s step-end infinite;
+  }
+
+  .hero-sub {
+    font-size: 1.1rem;
+    color: var(--muted);
+    max-width: 560px;
+    margin: 0 auto 3rem;
+    font-weight: 300;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.6s forwards;
+  }
+
+  .hero-cta {
+    opacity: 0;
+    animation: fadeUp 0.8s 0.8s forwards;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 0.85rem 2.2rem;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    text-decoration: none;
+    font-size: 0.88rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-family: var(--font-body);
+    transition: background 0.25s, color 0.25s;
+    cursor: pointer;
+    background: transparent;
+  }
+  .btn:hover { background: var(--accent); color: #0a0a0a; }
+
+  /* grid bg texture */
+  #hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 60px 60px;
+    opacity: 0.35;
+    pointer-events: none;
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    width: 100%; height: 1px;
+    background: var(--border);
+    margin: 0;
+  }
+
+  /* ── MANIFESTO ── */
+  #manifesto { background: var(--surface); }
+
+  .section-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 3rem;
+    display: block;
+  }
+
+  .manifesto-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .manifesto-item {
+    background: var(--surface);
+    padding: 2.5rem;
+    transition: background 0.3s;
+  }
+  .manifesto-item:hover { background: #161616; }
+
+  .m-number {
+    font-family: var(--font-display);
+    font-size: 0.7rem;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    margin-bottom: 1rem;
+  }
+
+  .m-title {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 0.7rem;
+    line-height: 1.3;
+  }
+
+  .m-desc {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  /* ── RIESGOS ── */
+  #riesgos { background: var(--bg); }
+
+  .risk-list { display: flex; flex-direction: column; gap: 0; }
+
+  .risk-item {
+    display: flex; align-items: flex-start; gap: 2rem;
+    padding: 2rem 0;
+    border-bottom: 1px solid var(--border);
+    transition: padding-left 0.3s;
+  }
+  .risk-item:first-child { border-top: 1px solid var(--border); }
+  .risk-item:hover { padding-left: 1rem; }
+
+  .risk-icon {
+    width: 36px; height: 36px; flex-shrink: 0;
+    border: 1px solid var(--subtle);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.85rem;
+    color: var(--accent);
+    margin-top: 0.15rem;
+  }
+
+  .risk-body h3 {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 0.4rem;
+  }
+
+  .risk-body p {
+    font-size: 0.9rem;
+    color: var(--muted);
+    font-weight: 300;
+  }
+
+  /* ── CREADOR ── */
+  #creador { background: var(--surface); }
+
+  .creador-intro {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 3.5vw, 2.4rem);
+    font-weight: 700;
+    line-height: 1.25;
+    margin-bottom: 3rem;
+    color: var(--text);
+  }
+  .creador-intro em {
+    font-style: normal;
+    color: var(--accent);
+    border-bottom: 1px solid var(--accent-dim);
+  }
+
+  .creador-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-bottom: 3rem;
+  }
+
+  .c-card {
+    background: var(--surface);
+    padding: 2rem 1.6rem;
+    transition: background 0.3s;
+  }
+  .c-card:hover { background: #181818; }
+
+  .c-icon { font-size: 1.4rem; margin-bottom: 1rem; }
+  .c-card h3 {
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+  }
+  .c-card p { font-size: 0.85rem; color: var(--muted); font-weight: 300; }
+
+  /* ── QUOTE ── */
+  #quote {
+    background: var(--bg);
+    text-align: center;
+    min-height: 50vh;
+  }
+
+  blockquote {
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 4vw, 2.8rem);
+    font-weight: 800;
+    line-height: 1.2;
+    color: var(--text);
+    letter-spacing: -0.01em;
+    max-width: 720px;
+    margin: 0 auto 1.5rem;
+  }
+
+  blockquote .hl { color: var(--accent); }
+
+  cite {
+    display: block;
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-style: normal;
+  }
+
+  /* ── CTA FINAL ── */
+  #final {
+    background: var(--surface);
+    text-align: center;
+    min-height: 60vh;
+    border-top: 1px solid var(--border);
+  }
+
+  .final-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 1rem;
+    line-height: 1.1;
+  }
+
+  .final-sub {
+    font-size: 1rem;
+    color: var(--muted);
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+    max-width: 480px;
+    margin-left: auto; margin-right: auto;
+  }
+
+  .pill-row {
+    display: flex; flex-wrap: wrap; gap: 0.6rem;
+    justify-content: center;
+    margin-bottom: 3rem;
+  }
+
+  .pill {
+    border: 1px solid var(--subtle);
+    color: var(--muted);
+    padding: 0.4rem 1rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .pill:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 2rem 3rem;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+
+  footer a { color: var(--accent); text-decoration: none; }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ── KEYFRAMES ── */
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes blink {
+    50% { opacity: 0; }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 700px) {
+    nav { padding: 1.2rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 6rem 1.5rem 4rem; }
+    .manifesto-grid { grid-template-columns: 1fr; }
+    .creador-cards { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .reveal { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#hero">Tecno<span>·</span>Consciente</a>
+  <ul class="nav-links">
+    <li><a href="#manifesto">Principios</a></li>
+    <li><a href="#riesgos">Riesgos</a></li>
+    <li><a href="#creador">Crea</a></li>
+    <li><a href="#final">Empieza</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="container">
+    <p class="hero-eyebrow">Tecnología con propósito</p>
+    <h1 class="hero-title">
+      Tú decides si eres<br>
+      <span class="typewriter-wrap"><span id="typewriter"></span><span id="cursor"></span></span>
+    </h1>
+    <p class="hero-sub">La tecnología es la herramienta más poderosa que existe. Lo que hagas con ella define si transforma tu vida — o te consume.</p>
+    <div class="hero-cta">
+      <a class="btn" href="#manifesto">Descubrir los principios</a>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- MANIFESTO -->
+<section id="manifesto">
+  <div class="container">
+    <span class="section-label reveal">— Manifiesto</span>
+    <div class="manifesto-grid reveal">
+      <div class="manifesto-item">
+        <p class="m-number">01</p>
+        <h3 class="m-title">La atención es tu recurso más valioso</h3>
+        <p class="m-desc">Cada notificación es una petición de tu tiempo. Tú decides qué merece tu foco. No dejes que los algoritmos lo decidan por ti.</p>
+      </div>
+      <div class="manifesto-item">
+        <p class="m-number">02</p>
+        <h3 class="m-title">Usa con intención, no por hábito</h3>
+        <p class="m-desc">Abrir el teléfono sin razón es consumo vacío. Abrirlo para crear, aprender o conectar es uso consciente. La diferencia es enorme.</p>
+      </div>
+      <div class="manifesto-item">
+        <p class="m-number">03</p>
+        <h3 class="m-title">La privacidad es un derecho, no un lujo</h3>
+        <p class="m-desc">Tus datos son tu identidad digital. Conocer qué compartes y con quién no es paranoia — es responsabilidad.</p>
+      </div>
+      <div class="manifesto-item">
+        <p class="m-number">04</p>
+        <h3 class="m-title">Crear > consumir siempre</h3>
+        <p class="m-desc">Un proyecto personal, una app, un artículo, un video que enseña algo real. Dejar huella digital que aporte vale más que mil horas de scroll.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- RIESGOS -->
+<section id="riesgos">
+  <div class="container">
+    <span class="section-label reveal">— Riesgos reales</span>
+    <div class="risk-list reveal">
+      <div class="risk-item">
+        <div class="risk-icon">⚠</div>
+        <div class="risk-body">
+          <h3>Dependencia de plataformas</h3>
+          <p>Cuando una sola red controla tu comunicación, tu contenido o tu negocio, eres vulnerable. Diversifica tus canales y guarda copias de todo lo que creas.</p>
+        </div>
+      </div>
+      <div class="risk-item">
+        <div class="risk-icon">⚠</div>
+        <div class="risk-body">
+          <h3>Información sin verificar</h3>
+          <p>El contenido viral no es sinónimo de verdad. Antes de compartir, pregúntate: ¿de dónde viene esto? ¿Qué interés tiene quien lo publica?</p>
+        </div>
+      </div>
+      <div class="risk-item">
+        <div class="risk-icon">⚠</div>
+        <div class="risk-body">
+          <h3>Fatiga digital y salud mental</h3>
+          <p>El diseño de las apps está optimizado para mantenerte dentro. Establecer límites de tiempo y zonas libres de pantalla no es debilidad — es higiene.</p>
+        </div>
+      </div>
+      <div class="risk-item">
+        <div class="risk-icon">⚠</div>
+        <div class="risk-body">
+          <h3>Exposición de datos personales</h3>
+          <p>Contraseñas repetidas, permisos innecesarios, redes WiFi abiertas. Pequeños descuidos digitales tienen consecuencias grandes. La seguridad básica es hoy esencial.</p>
+        </div>
+      </div>
+      <div class="risk-item">
+        <div class="risk-icon">⚠</div>
+        <div class="risk-body">
+          <h3>Pensamiento delegado a la IA</h3>
+          <p>Las inteligencias artificiales son asistentes extraordinarios, pero pensar por ti tienen sus límites. Úsalas para amplificar tus ideas, no para sustituir tu criterio.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CREADOR -->
+<section id="creador">
+  <div class="container">
+    <span class="section-label reveal">— Sé creador</span>
+    <p class="creador-intro reveal">
+      El mundo digital necesita más personas que <em>construyan</em> y menos que solo <em>consuman</em>.
+    </p>
+    <div class="creador-cards reveal">
+      <div class="c-card">
+        <div class="c-icon">&#9998;</div>
+        <h3>Escribe y publica</h3>
+        <p>Un blog, un newsletter, notas técnicas. Lo que sabes tiene valor para alguien más.</p>
+      </div>
+      <div class="c-card">
+        <div class="c-icon">&#8984;</div>
+        <h3>Aprende a programar</h3>
+        <p>No tienes que ser experto. Automatizar una tarea repetitiva ya te hace creador, no usuario.</p>
+      </div>
+      <div class="c-card">
+        <div class="c-icon">&#9654;</div>
+        <h3>Enseña lo que aprendes</h3>
+        <p>Un video, un hilo, una clase. Compartir conocimiento es la forma más duradera de crear impacto.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- QUOTE -->
+<section id="quote">
+  <div class="container" style="text-align:center;">
+    <blockquote class="reveal">
+      "La tecnología no es buena ni mala — ni tampoco <span class="hl">neutral</span>."
+    </blockquote>
+    <cite class="reveal">Melvin Kranzberg · Primera Ley de la Tecnología</cite>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FINAL CTA -->
+<section id="final">
+  <div class="container">
+    <p class="final-title reveal">Empieza hoy.<br>Un paso pequeño.</p>
+    <p class="final-sub reveal">Elige una sola cosa de esta lista y hazla esta semana.</p>
+    <div class="pill-row reveal">
+      <span class="pill">Auditar mis apps</span>
+      <span class="pill">Aprender algo nuevo</span>
+      <span class="pill">Desactivar notificaciones</span>
+      <span class="pill">Crear algo en línea</span>
+      <span class="pill">Usar una contraseña segura</span>
+      <span class="pill">Leer antes de compartir</span>
+      <span class="pill">Programar 30 min sin pantalla</span>
+    </div>
+    <div class="reveal">
+      <a class="btn" href="#hero">Volver al inicio</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2026 Tecno·Consciente</span>
+  <span>Hecho con intención, no con automatismo.</span>
+</footer>
+
+<script>
+  // ── Typewriter ──
+  const phrases = [
+    'creador o consumidor.',
+    'quien construye el futuro.',
+    'dueño de tu atención.',
+    'parte de la solución.',
+    'quien deja huella real.',
+  ];
+  let pi = 0, ci = 0, deleting = false;
+  const el = document.getElementById('typewriter');
+
+  function type() {
+    const phrase = phrases[pi];
+    if (!deleting) {
+      el.textContent = phrase.slice(0, ++ci);
+      if (ci === phrase.length) {
+        setTimeout(() => { deleting = true; }, 2200);
+        setTimeout(type, 2400);
+        return;
+      }
+    } else {
+      el.textContent = phrase.slice(0, --ci);
+      if (ci === 0) {
+        deleting = false;
+        pi = (pi + 1) % phrases.length;
+      }
+    }
+    setTimeout(type, deleting ? 38 : 68);
+  }
+  setTimeout(type, 1200);
+
+  // ── Scroll reveal ──
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
